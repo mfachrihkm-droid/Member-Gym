@@ -2,7 +2,7 @@
 #define MLL_H_INCLUDED
 
 #include <iostream>
-using namespace std;
+using namespace std; hihu
 
 typedef struct elmMember *adrMember;
 typedef struct elmKelas *adrKelas;
