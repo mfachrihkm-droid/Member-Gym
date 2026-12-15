@@ -65,11 +65,11 @@ struct elmBST {
 
 void createTree(adrBST &root);
 void insertNode(adrBST &root, adrBST p);
-void searchNode();
-void deleteNode();
-void inOrder();
-void preOrder();
-void postOrder();
+void searchNode(adrBST root, int key);
+void deleteNode(adrBST &root, int key);
+void inOrder(adrBST root);
+void preOrder(adrBST root);
+void postOrder(adrBST root);
 
 void createListMember(ListMember &LM);
 bool isEmptyMember(ListMember LM);
@@ -95,15 +95,15 @@ void insertAfterRelasi(ListRelasi &LR, adrRelasi R);
 adrRelasi searchRelasi(ListRelasi LR, string kode);
 void deleteRelasi(ListRelasi &LR, string kode);
 
-bool daftarMmeber();
-bool isExpired();
-void nonaktifkanMember();
-void tampilkanJadwalMemberPerHari();
-void instrukturPesertaTerbanyak();
+bool daftarMmeber(adrBST root, ListMember LM, ListKelas LK, int nomor, string kode);
+bool isExpired(Member m, string tgglSkrg);
+void nonaktifkanMember(ListMember &LM, adrBST &root, string tgglSkrg);
+void tampilkanJadwalMemberPerHari(adrBST root, int nomor);
+void instrukturPesertaTerbanyak(ListMember LM, );
 
-void perpanjangMasaAktif();
-void upgradeMember();
-void absensiMember();
-void rekomendasiKelas();
+void perpanjangMasaAktif(adrBST root, int nomor, string masaAktifBaru);
+void upgradeMember(adrBst root, int nomor);
+void absensiMember(adrBst root, ListKelas LK, int nomor, string);
+void rekomendasiKelas(adrBST root, ListKelas LK, int nomor);
 
 #endif // MLL_H_INCLUDED
