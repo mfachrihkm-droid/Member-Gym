@@ -6,6 +6,15 @@ void createTree(adrBST &root){
   root = nullptr;
 };
 
+adrBST createElmBST(int key, adrMember p) {
+  adrBST n = new elmBST;
+  n->key = key;
+  n->Member = p;
+  n->left = nullptr;
+  n->right = nullptr;
+  return n;
+};
+
 void insertNode(adrBST &root, adrBST p){
   if (root == NULL) {
     root = p;
@@ -26,7 +35,10 @@ void searchNode(adrBST root, int key){
     }
 };
 
-void deleteNode(adrBST &root, int key);
+void deleteNode(adrBST &root, int key){
+  if root 
+};
+
 void inOrder(adrBST root);
 void preOrder(adrBST root);
 void postOrder(adrBST root);
