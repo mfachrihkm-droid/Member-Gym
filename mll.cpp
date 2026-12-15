@@ -36,7 +36,32 @@ void searchNode(adrBST root, int key){
 };
 
 void deleteNode(adrBST &root, int key){
-  if root 
+  if (root == NULL) {
+        return;
+    }
+    if (key < root->key) {
+        deleteNode(root->left, key);
+    } else if (key > root->key) {
+        deleteNode(root->right, key);
+    } else {
+        if (root->left == NULL) {
+            adrBST t = root;
+            root = root->right;
+            delete t;
+        } else if (root->right == NULL) {
+            adrBST t = root;
+            root = root->left;
+            delete t;
+        } else {
+            adrBST s = root->right;
+            while (s->left != NULL) {
+                s = s->left;
+            }
+            root->key = s->key;
+            root->Member = s->Member;
+            deleteNode(root->right, s->key);
+        }
+    }
 };
 
 void inOrder(adrBST root);
