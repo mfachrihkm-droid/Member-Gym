@@ -64,8 +64,9 @@ struct elmBST {
 };
 
 void createTree(adrBST &root);
+adrBST createElmBST(int key, adrMember p);
 void insertNode(adrBST &root, adrBST p);
-void searchNode(adrBST root, int key);
+adrBST searchNode(adrBST root, int key);
 void deleteNode(adrBST &root, int key);
 void inOrder(adrBST root);
 void preOrder(adrBST root);
@@ -73,7 +74,7 @@ void postOrder(adrBST root);
 
 void createListMember(ListMember &LM);
 bool isEmptyMember(ListMember LM);
-adrMember (Member x);
+adrMember createElmMember (Member x);
 void insertFirst(ListMember &LM, adrMember p);
 adrMember searchMember(ListMember LM, int nomor);
 void displayMember(ListMember LM);
@@ -81,7 +82,7 @@ void deleteMember(ListMember &LM, int nomor);
 
 void createListKelas(ListKelas &LK);
 bool isEmptyKelas(ListKelas LK);
-adrKelas (Kelas x);
+adrKelas createElmKelas(Kelas x);
 void insertLastKelas(ListKelas &LK, adrKelas P);
 adrKelas searchKelas(ListKelas LK, string kode);
 void displayKelas(ListKelas LK);
@@ -89,7 +90,7 @@ void deleteKelas(ListMember &LM, ListKelas &LK, string kode);
 int countPeserta(ListMember LM, adrKelas K);
 
 void createListRelasi(ListRelasi &LR);
-adrRelasi (adrKelas K);
+adrRelasi createElmRelasi(adrKelas K);
 bool isRelasi(adrMember M, adrKelask K);
 void insertAfterRelasi(ListRelasi &LR, adrRelasi R);
 adrRelasi searchRelasi(ListRelasi LR, string kode);
