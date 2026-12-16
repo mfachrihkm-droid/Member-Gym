@@ -3,16 +3,16 @@
 using namespace std;
 
 void createTree(adrBST &root) {
-  root = nullptr;
+    root = nullptr;
 };
 
 adrBST createElmBST(int key, adrMember p) {
-  adrBST n = new elmBST;
-  n->key = key;
-  n->Member = p;
-  n->left = nullptr;
-  n->right = nullptr;
-  return n;
+    adrBST n = new elmBST;
+    n->key = key;
+    n->Member = p;
+    n->left = nullptr;
+    n->right = nullptr;
+    return n;
 };
 
 void insertNode(adrBST &root, adrBST p) {
@@ -87,78 +87,78 @@ void postOrder(adrBST root) {
 };
 
 void createListMember(ListMember &LM) {
-  LM.first = nullptr;
+    LM.first = nullptr;
 };
 
 bool isEmptyMember(ListMember LM) {
-  return LM.first == nullptr;
+    return LM.first == nullptr;
 };
 
 adrMember createElmMember (Member x) {
-  adrMember p = new elmMember;
-  p->info = x;
-  p->next = nullptr;
-  createListRelasi(p->relasi);
-  return p;
+    adrMember p = new elmMember;
+    p->info = x;
+    p->next = nullptr;
+    createListRelasi(p->relasi);
+    return p;
 };
 
 void insertFirst(ListMember &LM, adrMember p) {
-  p->next = LM.first;
-  LM.first = p;
+    p->next = LM.first;
+    LM.first = p;
 };
 
 adrMember searchMember(ListMember LM, int nomor) {
-  adrMember p = LM.first;
-  while (p != nullptr && p->info.nomor != nomor) {
-      p = p->next;
-  }
-  return p;
+    adrMember p = LM.first;
+    while (p != nullptr && p->info.nomor != nomor) {
+        p = p->next;
+    }
+    return p;
 };
 
 void displayMember(ListMember LM) {
-  if (isEmptyMember(LM)) {
-    cout << "Belum ada data member." << endl;
-  } else {
-      adrMember p = LM.first;
-      while (p != nullptr) {
-        cout << "[" << p->info.nomor << "] " << p->info.nama << " | " << p->info.jenisPaket << " | aktif s/d " << p->info.masaAktif << endl;
-        cout << "     Kelas: ";
-        if (p->relasi.first == nullptr) {
-          cout << "-";
-        } else {
-          adrRelasi r = p->relasi.first;
-          while (r != nullptr) {
-            cout << r->List->info.kode << " (" << r->List->info.namaKelas << ")";
-            if (r->next != nullptr) {
-              cout << ", ";
+    if (isEmptyMember(LM)) {
+        cout << "Belum ada data member." << endl;
+    } else {
+        adrMember p = LM.first;
+        while (p != nullptr) {
+            cout << "[" << p->info.nomor << "] " << p->info.nama << " | " << p->info.jenisPaket << " | aktif s/d " << p->info.masaAktif << endl;
+            cout << "     Kelas: ";
+            if (p->relasi.first == nullptr) {
+                cout << "-";
+            } else {
+                adrRelasi r = p->relasi.first;
+                while (r != nullptr) {
+                    cout << r->List->info.kode << " (" << r->List->info.namaKelas << ")";
+                    if (r->next != nullptr) {
+                        cout << ", ";
+                    }
+                    r = r->next;
+                }
             }
-            r = r->next;
-          }
+            cout << endl;
+            p = p->next;
         }
-        cout << endl;
-        p = p->next;
-      }
-  }
+    }
 };
 
 void deleteMember(ListMember &LM, int nomor) {
-  adrMember p = LM.first;
-  adrMember prec = nullptr;
-  while (p != nullptr && p->info.nomor != nomor) {
-    prec = p;
-    p = p->next;
-  }
-  if (p != nullptr) {
-    while (p->relasi.first != nullptr) {
-      deleteRelasi(p->relasi, p->relasi.first->List->info.kode);
+    adrMember p = LM.first;
+    adrMember prec = nullptr;
+    while (p != nullptr && p->info.nomor != nomor) {
+        prec = p;
+        p = p->next;
     }
-    if (prec == nullptr) {
-      LM.first = p->next;
-    } else {
-      prec->next = p->next;
+    if (p != nullptr) {
+        while (p->relasi.first != nullptr) {
+            deleteRelasi(p->relasi, p->relasi.first->List->info.kode);
+        }
+        if (prec == nullptr) {
+            LM.first = p->next;
+        } else {
+            prec->next = p->next;
+        }
+        delete p;
     }
-    delete p;
-  }
 };
 
 void createListKelas(ListKelas &LK);
