@@ -2,6 +2,7 @@
 #define MLL_H_INCLUDED
 
 #include <iostream>
+#include <string>
 using namespace std;
 
 typedef struct elmMember *adrMember;
@@ -74,7 +75,7 @@ void postOrder(adrBST root);
 
 void createListMember(ListMember &LM);
 bool isEmptyMember(ListMember LM);
-adrMember createElmMember (Member x);
+adrMember createElmMember(Member x);
 void insertFirst(ListMember &LM, adrMember p);
 adrMember searchMember(ListMember LM, int nomor);
 void displayMember(ListMember LM);
@@ -91,20 +92,20 @@ int countPeserta(ListMember LM, adrKelas K);
 
 void createListRelasi(ListRelasi &LR);
 adrRelasi createElmRelasi(adrKelas K);
-bool isRelasi(adrMember M, adrKelask K);
+bool isRelasi(adrMember M, adrKelas K);
 void insertAfterRelasi(ListRelasi &LR, adrRelasi R);
 adrRelasi searchRelasi(ListRelasi LR, string kode);
 void deleteRelasi(ListRelasi &LR, string kode);
 
-bool daftarMmeber(adrBST root, ListMember LM, ListKelas LK, int nomor, string kode);
+bool daftarMember(adrBST root, ListMember LM, ListKelas LK, int nomor, string kode);
 bool isExpired(Member m, string tgglSkrg);
 void nonaktifkanMember(ListMember &LM, adrBST &root, string tgglSkrg);
 void tampilkanJadwalMemberPerHari(adrBST root, int nomor);
-void instrukturPesertaTerbanyak(ListMember LM, );
+void instrukturPesertaTerbanyak(ListMember LM, ListKelas LK);
 
 void perpanjangMasaAktif(adrBST root, int nomor, string masaAktifBaru);
-void upgradeMember(adrBst root, int nomor);
-void absensiMember(adrBst root, ListKelas LK, int nomor, string);
+void upgradeMember(adrBST root, int nomor);
+void absensiMember(adrBST root, ListKelas LK, int nomor, string kode);
 void rekomendasiKelas(adrBST root, ListKelas LK, int nomor);
 
 #endif // MLL_H_INCLUDED
