@@ -16,18 +16,18 @@ adrBST createElmBST(int key, adrMember p) {
 };
 
 void insertNode(adrBST &root, adrBST p) {
-  if (root == nullptr) {
-    root = p;
+    if (root == nullptr) {
+        root = p;
   } else if (p->key < root->key) {
-      insertNode(root->left, p);
+        insertNode(root->left, p);
   } else if (p->key > root->key) {
-      insertNode(root->right, p);
+        insertNode(root->right, p);
   }
 };
 
-void searchNode(adrBST root, int key) {
-  if (root == nullptr || root->key == key) {
-    return root;
+adrBST searchNode(adrBST root, int key) {
+    if (root == nullptr || root->key == key) {
+        return root;
     } else if (key < root->key) {
         return searchNode(root->left, key);
     } else {
@@ -36,54 +36,53 @@ void searchNode(adrBST root, int key) {
 };
 
 void deleteNode(adrBST &root, int key) {
-  if (root == NULL) {
-    return;
-    }
-    if (key < root->key) {
-      deleteNode(root->left, key);
-    } else if (key > root->key) {
-      deleteNode(root->right, key);
-    } else {
-        if (root->left == nullptr) {
-          adrBST t = root;
-          root = root->right;
-          delete t;
-        } else if (root->right == nullptr) {
-            adrBST t = root;
-            root = root->left;
-            delete t;
+    if (root != nullptr) {
+        if (key < root->key) {
+            deleteNode(root->left, key);
+        } else if (key > root->key) {
+            deleteNode(root->right, key);
         } else {
-            adrBST s = root->right;
-            while (s->left != nullptr) {
-              s = s->left;
+            if (root->left == nullptr) {
+                adrBST t = root;
+                root = root->right;
+                delete t;
+            } else if (root->right == nullptr) {
+                adrBST t = root;
+                root = root->left;
+                delete t;
+            } else {
+                adrBST s = root->right;
+                while (s->left != nullptr) {
+                    s = s->left;
+                }
+                root->key = s->key;
+                root->Member = s->Member;
+                deleteNode(root->right, s->key);
             }
-            root->key = s->key;
-            root->Member = s->Member;
-            deleteNode(root->right, s->key);
         }
     }
 };
 
 void inOrder(adrBST root) {
-  if (root != nullptr) {
-    inOrder(root->left);
-    cout << "[" << root->key << "] " << root->Member->info.nama << " | " << root->Member->info.jenisPaket << " | aktif s/d " << root->Member->info.masaAktif << endl;
-    inOrder(root->right);
+    if (root != nullptr) {
+        inOrder(root->left);
+        cout << "[" << root->key << "] " << root->Member->info.nama << " | " << root->Member->info.jenisPaket << " | aktif s/d " << root->Member->info.masaAktif << endl;
+        inOrder(root->right);
   }
 };
 
 void preOrder(adrBST root) {
-  if (root != nullptr) {
-    cout << "[" << root->key << "] " << root->Member->info.nama << " | " << root->Member->info.jenisPaket << " | aktif s/d " << root->Member->info.masaAktif << endl;
-    preOrder(root->left);
-    preOrder(root->right);
+    if (root != nullptr) {
+        cout << "[" << root->key << "] " << root->Member->info.nama << " | " << root->Member->info.jenisPaket << " | aktif s/d " << root->Member->info.masaAktif << endl;
+        preOrder(root->left);
+        preOrder(root->right);
   }
 };
 void postOrder(adrBST root) {
-  if (root != nullptr) {
-    postOrder(root->left);
-    postOrder(root->right);
-    cout << "[" << root->key << "] " << root->Member->info.nama << " | " << root->Member->info.jenisPaket << " | aktif s/d " << root->Member->info.masaAktif << endl;
+    if (root != nullptr) {
+        postOrder(root->left);
+        postOrder(root->right);
+        cout << "[" << root->key << "] " << root->Member->info.nama << " | " << root->Member->info.jenisPaket << " | aktif s/d " << root->Member->info.masaAktif << endl;
   }
 };
 
@@ -111,7 +110,7 @@ void insertFirst(ListMember &LM, adrMember p) {
 adrMember searchMember(ListMember LM, int nomor) {
   adrMember p = LM.first;
   while (p != nullptr && p->info.nomor != nomor) {
-    p = p->next;
+      p = p->next;
   }
   return p;
 };
@@ -149,7 +148,7 @@ void deleteMember(ListMember &LM, int nomor) {
     prec = p;
     p = p->next;
   }
-  if (p == nullptr) {
+  if (p != nullptr) {
     while (p->relasi.first != nullptr) {
       deleteRelasi(p->relasi, p->relasi.first->List->info.kode);
     }
@@ -164,7 +163,7 @@ void deleteMember(ListMember &LM, int nomor) {
 
 void createListKelas(ListKelas &LK);
 bool isEmptyKelas(ListKelas LK);
-adrKelas (Kelas x);
+adrKelas createElmKelas(Kelas x);
 void insertLastKelas(ListKelas &LK, adrKelas P);
 adrKelas searchKelas(ListKelas LK, string kode);
 void displayKelas(ListKelas LK);
@@ -172,8 +171,8 @@ void deleteKelas(ListMember &LM, ListKelas &LK, string kode);
 int countPeserta(ListMember LM, adrKelas K);
 
 void createListRelasi(ListRelasi &LR);
-adrRelasi (adrKelas K);
-bool isRelasi(adrMember M, adrKelask K);
+adrRelasi createElmRelasi(adrKelas K);
+bool isRelasi(adrMember M, adrKelas K);
 void insertAfterRelasi(ListRelasi &LR, adrRelasi R);
 adrRelasi searchRelasi(ListRelasi LR, string kode);
 void deleteRelasi(ListRelasi &LR, string kode);
@@ -182,9 +181,10 @@ bool daftarMmeber(adrBST root, ListMember LM, ListKelas LK, int nomor, string ko
 bool isExpired(Member m, string tgglSkrg);
 void nonaktifkanMember(ListMember &LM, adrBST &root, string tgglSkrg);
 void tampilkanJadwalMemberPerHari(adrBST root, int nomor);
-void instrukturPesertaTerbanyak(ListMember LM, );
+void instrukturPesertaTerbanyak(ListMember LM, ListKelas LK);
+
 
 void perpanjangMasaAktif(adrBST root, int nomor, string masaAktifBaru);
-void upgradeMember(adrBst root, int nomor);
-void absensiMember(adrBst root, ListKelas LK, int nomor, string);
+void upgradeMember(adrBST root, int nomor);
+void absensiMember(adrBST root, ListKelas LK, int nomor, string);
 void rekomendasiKelas(adrBST root, ListKelas LK, int nomor);
